@@ -15,7 +15,9 @@ Contract every change-detection function must follow
   "changes" on unchanged pairs.
 * No NaN or +inf inside ``valid``.
 
-Run one with ``--change changedet.change.<module>:<function>``. Post-processing
-(morphology, graph cuts, ...) belongs inside the function; to evaluate a binary
-mask, return it as 0/1 floats.
+Run one with ``--change changedet.change.<module>:<function>``. For continuous
+maps, the evaluator's optional ``--cleanup`` applies morphology and region
+filtering only to the fixed-threshold mask, leaving raw-score PR/AP unchanged.
+A custom detector can instead return a binary mask as 0/1 floats; its PR/AP then
+reflect that binary output rather than an underlying continuous score map.
 """

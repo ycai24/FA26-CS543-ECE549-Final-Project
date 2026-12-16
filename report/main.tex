@@ -1,0 +1,150 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.85in]{geometry}
+\usepackage{graphicx,booktabs,amsmath,placeins}
+\usepackage[hidelinks]{hyperref}
+\title{Object Change Detection using Classical Computer Vision}
+\author{Group 32: Yameng Cai, Yuting Chen, Shaun Huang, Yvonne Huang}
+\date{December 15, 2026}
+\input{numbers.tex}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We study how image registration affects classical object-change detection under viewpoint, illumination, noise, blur, shadow and occlusion variations. The pipeline combines feature-based homography estimation, an ORB-to-SIFT fallback, optional ECC refinement, and four change maps. We evaluate alignment separately from detection, use known alignment to isolate detector behavior, and inject controlled alignment error to measure its downstream effect. Global thresholds are selected on development data and fixed for held-out synthetic and real-image evaluation. The results show that refinement and photometric normalization can help, but stronger alignment does not guarantee reliable semantic change detection across illumination changes, parallax and occlusions.
+\end{abstract}
+
+\section{Problem and pipeline}
+Given a reference image and a target image of the same scene, we predict changed pixels on the reference grid. Our scope is classical image registration and change detection; we do not train a neural model. A single homography is appropriate for the synthetic planar benchmark and HPatches, but is only an approximation for a general three-dimensional street scene.
+
+The pipeline estimates a target-to-reference homography, warps the target image, computes a change score inside the valid overlap, thresholds that score, and optionally cleans the binary mask. Invalid image support is never treated as observed black image content. Failed registration predicts no change and is scored as missed detections, rather than being silently excluded.
+
+\section{Methods}
+\subsection{Registration and refinement}
+We retain the team's SIFT, ORB and tuned ORB baselines. Each uses descriptor matching, a nearest-neighbor ratio test and RANSAC homography estimation. Tuned ORB retains 5,000 features, uses a ratio cutoff of 0.70 and a 5-pixel RANSAC threshold.
+
+The cascade tries tuned ORB first, then SIFT if the estimate is missing, has fewer than 20 inliers, has an inlier ratio below 0.25, or has a fitted mean residual above 3 pixels. If neither estimate satisfies these checks, registration fails explicitly. These are support heuristics, not estimates of ground-truth accuracy.
+
+ECC refinement starts from the inverse of the selected homography, following OpenCV's reference-to-target optimization convention~\cite{opencv}. It optimizes within an initial-overlap mask. We retain the feature estimate if ECC fails, produces an invalid warp, moves a target corner by more than 10 pixels, loses more than 5\% of the initial overlap, or fails to improve correlation on the same common pixels by more than $10^{-4}$. The iteration limit is 100. A separate ablation applies global gamma matching and CLAHE before registration; detection still receives the original image intensities.
+
+\subsection{Change maps and cleanup}
+We compare absolute grayscale difference, globally normalized intensity difference, SSIM dissimilarity and gradient-orientation difference. Normalization matches the target's grayscale median and interquartile range to the reference, with gain limited to $[0.5,2]$. This assumes unchanged content dominates those statistics and cannot correct arbitrary spatially varying illumination.
+
+The SSIM map is $(1-\mathrm{SSIM})/2$, computed with a seven-pixel window and a fixed intensity range of one~\cite{ssimdocs}. Gradient change uses unsigned orientation disagreement where both images have edges, and flags edges that appear or disappear. Flat regions in both images receive zero gradient score. Filter-based methods suppress responses whose full neighborhoods lack valid image support. Scores are not independently stretched to $[0,1]$ for each image.
+
+Optional cleanup applies a $3\times3$ opening, a $5\times5$ closing, and removes components smaller than 64 pixels. We evaluate it as an ablation rather than assuming it helps. Precision--recall curves and average precision describe the raw score map; cleanup changes the fixed-threshold mask metrics only.
+
+\section{Data and evaluation protocol}
+\subsection{Source-disjoint synthetic benchmark}
+We prepared perspective views from 50 CC0 Poly Haven HDR assets~\cite{polyhaven}. The collection contains 25 indoor and 25 outdoor assets. Twenty-five source assets are assigned to development and 25 to testing; asset families identified by the first name token are kept distinct. The renderer uses a fixed 90-degree pinhole view, log-average exposure adjustment, Reinhard mapping and gamma conversion. This rendering creates source images; the subsequent benchmark transformations and change masks come from the team's existing generator.
+
+We generate 12 development scenes and 24 held-out scenes, each with 30 variants, giving 360 development pairs and 720 held-out pairs. Variants sweep viewpoint, noise, blur, illumination, shadow and occlusion independently, plus a mixed condition. Additions, removals and unchanged controls have known homographies and masks. Variants of the same scene are correlated; these are not 720 independent photographs.
+
+Each detector's global threshold is selected by pooled pixel F1 on oracle-aligned development data and then frozen. The selected thresholds are 0.12 for absolute and normalized differences, 0.30 for SSIM and 0.50 for gradient differences. Normalized difference is selected on development data for all subsequent alignment ablations and real-image transfer. The test data are not used to choose that detector or its threshold. The tuned ORB settings are inherited from the repository; its original local tuning artifacts were not available to independently audit source overlap with the new collection.
+
+\subsection{Real-image benchmarks}
+HPatches provides 116 six-image sequences, yielding 580 reference-target pairs with known homographies~\cite{hpatches}. We evaluate all five registration methods on the full-resolution images and report illumination, viewpoint and combined results.
+
+For real change detection, we use the binary-255 VL-CMU-CD mirror~\cite{vlcmu,mirror}, with 3,732 training pairs and 429 test pairs. We use only the test split. Exact-black padding components connected to the image boundary are excluded using an image-only support heuristic; interior black regions remain valid. This mirror does not supply homography ground truth, so we report detection metrics rather than inventing registration-accuracy measurements. We compare native alignment against re-registration, since these pairs already have approximate alignment. The mirror, padding policy and evaluation settings mean our numbers should not be presented as a reproduction of published model scores.
+
+\subsection{Metrics}
+Registration is scored by mean corner displacement from the true homography, success at 5 pixels, failures and runtime. Synthetic evaluation also records mean projection error on a visible target grid. Pixel precision, recall, F1 and IoU are calculated over ground-truth valid support. Pixels uncovered by an estimated warp remain missed detections. Region metrics match connected predicted and ground-truth components one-to-one at IoU $\geq0.5$; they are connected-region proxies, not semantic instance metrics.
+
+We report pooled pixel metrics over variants, per-condition curves, and raw-score precision--recall curves. Controlled misalignment perturbs the true homography by mean corner offsets of 0, 1, 2, 4 and 8 pixels. Runtime measurements use one OpenCV thread per process and one pass; they are descriptive wall-clock timings, not controlled statistical timing experiments.
+
+\section{Results}
+\subsection{Registration on HPatches}
+SIFT achieves \HPSiftSuccess\% success at 5 pixels. The fallback achieves \HPCascadeSuccess\%, and adding ECC achieves \HPEccSuccess\%. Thus, ECC improves the cascade's geometric accuracy, but the combined procedure does not surpass SIFT's success rate in this experiment. Its median error is \HPEccMedian\ pixels, compared with \HPCascadeMedian\ pixels for fallback alone. The strict support gates can reject usable models, while a geometrically wrong estimate can still have many low-residual feature inliers.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Full HPatches registration results. Subsets i and v denote illumination and viewpoint sequences. Missing models count as failures; inaccurate returned models also count against success.}
+\resizebox{\linewidth}{!}{\input{tables/hpatches.tex}}
+\end{table}
+\FloatBarrier
+
+\subsection{Detection with known alignment}
+The development-selected normalized detector obtains raw-mask F1 \SyntheticOracleFOne\ and cleaned-mask F1 \SyntheticCleanFOne\ on held-out variants. The oracle results isolate detector limitations: errors that remain with the true homography cannot be fixed by better registration alone. Global normalization can reduce gain and offset differences, but local shadows, saturation and occlusion remain difficult. Gradient differences emphasize boundaries and can miss changed interiors. In this experiment, cleanup raises gradient F1 from 0.189 to 0.391, substantially reducing its false responses, although it remains below normalized difference with cleanup.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Held-out synthetic detection with oracle alignment and development-selected thresholds. Region F1 uses connected components, not annotated semantic instances. Time measures the detector and optional cleanup, excluding image warping.}
+\resizebox{\linewidth}{!}{\input{tables/oracle.tex}}
+\end{table}
+\begin{figure}[htbp]
+\centering\includegraphics[width=\linewidth]{figures/oracle_detection.png}
+\caption{Raw-mask and cleanup performance with ground-truth alignment.}
+\end{figure}
+\begin{figure}[htbp]
+\centering\includegraphics[width=\linewidth]{figures/degradation_sweeps.png}
+\caption{Per-factor synthetic F1 at frozen global thresholds. Scene and random directions remain fixed along each severity sweep.}
+\end{figure}
+\begin{figure}[htbp]
+\centering\includegraphics[width=0.65\linewidth]{figures/precision_recall.png}
+\caption{Raw-score precision--recall curves under mixed degradations. These curves do not include binary cleanup.}
+\end{figure}
+\FloatBarrier
+
+\subsection{Effect of estimated and perturbed alignment}
+The preprocessing-plus-ECC variant obtains cleaned-mask F1 0.428, compared with 0.335 for tuned ORB and 0.394 for SIFT. Its registration success rate (85.6\%) is lower than SIFT's (88.5\%), showing that the corner-error ranking and downstream detection ranking can differ. These are observed outcomes of fixed ablations, not evidence that preprocessing improves every individual scene.
+
+The controlled experiment separates geometric error from feature-matching failure: the images and change masks remain fixed while only the homography is perturbed. The resulting curve quantifies how alignment error creates false responses near unchanged boundaries and shifts genuine changes away from their reference-grid masks. The estimated-alignment ablations additionally include missing and incorrect feature models. A lower median corner error is therefore insufficient by itself; detection metrics, success rate and failures must also be considered.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Held-out synthetic alignment and downstream detection. F1 and IoU use the selected normalized detector without cleanup, isolating the registration comparison. Pipeline time includes registration, warping and detection, excluding I/O and metric computation.}
+\resizebox{\linewidth}{!}{\input{tables/endtoend.tex}}
+\end{table}
+\begin{figure}[htbp]
+\centering\includegraphics[width=\linewidth]{figures/alignment_endtoend.png}
+\caption{Registration success and downstream detection with and without cleanup.}
+\end{figure}
+\begin{figure}[htbp]
+\centering\includegraphics[width=0.65\linewidth]{figures/misalignment.png}
+\caption{Detection F1 versus injected geometric error, using the same selected detector and threshold.}
+\end{figure}
+\FloatBarrier
+
+\subsection{Real change detection}
+With cleanup, native alignment obtains F1 \RealNativeFOne\ and fallback plus ECC obtains \RealEccFOne{}. This test measures transfer to real scenes, not geometric accuracy, because true homographies are unavailable. Fallback plus ECC rejects 204 of 429 pairs. Its precision rises from 0.102 for native alignment to 0.125, but recall falls from 0.664 to 0.383. The slightly higher F1 therefore reflects a precision--recall tradeoff, not uniformly better detection. Preprocessing reduces registration rejections to 152 and yields F1 0.190, which remains low. These results do not support a claim of robust real-world semantic change detection.
+
+A global homography can improve one depth layer while misaligning another. Seasonal foliage, shadows and appearance changes can also trigger pixel differences without corresponding to the labeled object changes. Re-registration is therefore an ablation to evaluate, not an automatic improvement over the dataset's native alignment.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Detection on all 429 test pairs from the binary VL-CMU-CD mirror. The detector and threshold are transferred from synthetic development data. Native alignment is the identity-warp control. Time is mean pipeline compute time in milliseconds.}
+\resizebox{\linewidth}{!}{\input{tables/real.tex}}
+\end{table}
+\begin{figure}[htbp]
+\centering\includegraphics[width=\linewidth]{figures/real_detection.png}
+\caption{Real-image pixel F1 for native alignment and re-registration.}
+\end{figure}
+\FloatBarrier
+
+\section{Qualitative results and limitations}
+Our conclusions are descriptive and specific to these data and fixed settings. Synthetic changes are pasted regions and do not reproduce every real object or lighting interaction. The source collection is broader than the original smoke test, but repeated variants share scene content. Global normalization can suppress a genuine change affecting much of the image. Gradient methods primarily measure edge changes. ECC maximizes image correlation rather than object-change accuracy and can be influenced by changed objects. Fixed support and cleanup thresholds may need recalibration for different resolutions or applications. Region metrics cannot separate touching semantic objects in binary ground truth.
+
+\begin{figure}[htbp]
+\centering\includegraphics[width=0.9\linewidth]{figures/qualitative_synthetic.png}
+\caption{The first two held-out mixed-condition scenes, selected by index rather than performance. Alignment is oracle-based to isolate detection and cleanup.}
+\end{figure}
+\begin{figure}[htbp]
+\centering\includegraphics[width=0.9\linewidth]{figures/qualitative_real.png}
+\caption{Fixed real-test indices 0 and 100. A gray aligned panel indicates registration failure. Predictions are shown on the reference grid; no ground-truth mask is used to estimate registration or scores.}
+\end{figure}
+\FloatBarrier
+
+\section{Conclusion}
+The completed pipeline supports reproducible comparisons of classical registration, illumination preprocessing, change maps and cleanup. The experiments demonstrate why registration and detection should be evaluated separately and together. ECC improves the fallback's median alignment error on HPatches, but SIFT remains more successful overall. Oracle and real-image results expose detector and scene-model limitations that registration alone cannot solve. We therefore report method tradeoffs and failure cases rather than claim that every additional processing stage improves performance.
+
+% Individual contributions can be added here after the team verifies them.
+% The implementation/provenance log is in docs/CONTRIBUTIONS.md.
+
+\begin{thebibliography}{9}
+\bibitem{hpatches} V. Balntas et al., ``HPatches: A benchmark and evaluation of handcrafted and learned local descriptors,'' CVPR, 2017. Dataset: \url{https://github.com/hpatches/hpatches-dataset}.
+\bibitem{vlcmu} P. F. Alcantarilla et al., ``Street-View Change Detection with Deconvolutional Networks,'' RSS, 2016.
+\bibitem{mirror} VL-CMU-CD binary-255 mirror, revision \texttt{fafe253e}. \url{https://huggingface.co/datasets/Flourish/VL-CMU-CD}.
+\bibitem{polyhaven} Poly Haven, CC0 HDR assets and license. \url{https://polyhaven.com/license}. The source manifest records asset IDs, authors, URLs and hashes.
+\bibitem{opencv} OpenCV documentation, \texttt{findTransformECC}. \url{https://docs.opencv.org/4.x/dc/d6b/group__video__track.html}.
+\bibitem{ssimdocs} scikit-image documentation, \texttt{structural\_similarity}. \url{https://scikit-image.org/docs/stable/api/skimage.metrics.html}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,661 @@
+[
+  {
+    "id": "sundowner_overlook",
+    "environment": "outdoor",
+    "authors": {
+      "Dario Barresi": "All"
+    },
+    "license": "CC0",
+    "page": "https://polyhaven.com/a/sundowner_overlook",
+    "split": "development",
+    "source_url": "https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/1k/sundowner_overlook_1k.hdr",
+    "source_md5": "d313a75d829a2123b163f7b41d4aa0db",
+    "rendered_sha256": "f80d545de7edd7f65dbd8b4aa78d3ec97008be96982f35fb5fdf892cc373c7af"
+  },
+  {
+    "id": "wooden_lounge",
+    "environment": "indoor",
+    "authors": {
+      "Greg Zaal": "All"
+    },
+    "license": "CC0",
+    "page": "https://polyhaven.com/a/wooden_lounge",
+    "split": "test",
+    "source_url": "https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/1k/wooden_lounge_1k.hdr",
+    "source_md5": "6ef153599d22f74d01e96aa91b77d132",
+    "rendered_sha256": "c8afbb6f85f6e54d03c14ac137764889bf7967c1eecf212926f5def5e9ac322e"
+  },
+  {
+    "id": "music_hall_01",
+    "environment": "indoor",
+    "authors": {
+      "Sergej Majboroda": "All"
+    },
+    "license": "CC0",
+    "page": "https://polyhaven.com/a/music_hall_01",
+    "split": "test",
+    "source_url": "https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/1k/music_hall_01_1k.hdr",
+    "source_md5": "02f0a7d63619de43e7b52723611e1456",
+    "rendered_sha256": "136203b44608d7b15f1ba6c1b581f0a3cd27e81b6bf03408c1112324a943a6f2"
+  },
+  {
+    "id": "zhengyang_gate",
+    "environment": "outdoor",
+    "authors": {
+      "Greg Zaal": "All"
+    },
+    "license": "CC0",
+    "page": "https://polyhaven.com/a/zhengyang_gate",
+    "split": "test",
+    "source_url": "https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/1k/zhengyang_gate_1k.hdr",
+    "source_md5": "10d767ba9e597df13e817ac619641049",
+    "rendered_sha256": "237fa0c6052fb5614bdaf638d200f0c131ea39260c3995e61aac0c77ccdca685"
+  },
+  {
+    "id": "woods",
+    "environment": "outdoor",
+    "authors": {
+      "Greg Zaal": "All"
+    },
+    "license": "CC0",
+    "page": "https://polyhaven.com/a/woods",
+    "split": "development",
+    "source_url": "https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/1k/woods_1k.hdr",
+    "source_md5": "ca6c52888e28ee7d76d000f991321f61",
+    "rendered_sha256": "c7264836004d436af6e623bc7196d3e944024c0d8bd0a866f1a53c9faabcff78"
+  },
+  {
+    "id": "circus_arena",
+    "environment": "indoor",
+    "authors": {
+      "Oliksiy Yakovlyev": "All"
+    },
+    "license": "CC0",
+    "page": "https://polyhaven.com/a/circus_arena",
+    "split": "development",
+    "source_url": "https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/1k/circus_arena_1k.hdr",
+    "source_md5": "68e427743b6061412ae28777ac480e38",
+    "rendered_sha256": "ed948dae694cdc401923ddc85af496b7b6708e4dddc4e755394e7108a50269a4"
+  },
+  {
+    "id": "metro_vijzelgracht",
+    "environment": "indoor",
+    "authors": {
+      "Greg Zaal": "All"
+    },
+    "license": "CC0",
+    "page": "https://polyhaven.com/a/metro_vijzelgracht",
+    "split": "test",
+    "source_url": "https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/1k/metro_vijzelgracht_1k.hdr",
+    "source_md5": "e336d066ce38547ea82d6045e963f75f",
+    "rendered_sha256": "06a7df48fd624add90f5f8df4b61687d50678a15a6795ace66e5d34ea33e1f7f"
+  },
+  {
+    "id": "cowboy_town_saloon",
+    "environment": "indoor",
+    "authors": {
+      "Dimitrios Savva": "photography",
+      "Jarod Guest": "processing"
+    },
+    "license": "CC0",
+    "page": "https://polyhaven.com/a/cowboy_town_saloon",
+    "split": "development",
+    "source_url": "https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/1k/cowboy_town_saloon_1k.hdr",
+    "source_md5": "878cc71057569e21da682fc6519ba05e",
+    "rendered_sha256": "3899af0858a1819306ad74ffd5563395a8fa08508eafd1492332e16533dd3088"
+  },
+  {
+    "id": "altanka",
+    "environment": "outdoor",
+    "authors": {
+      "Sergej Majboroda": "All"
+    },
+    "license": "CC0",
+    "page": "https://polyhaven.com/a/altanka",
+    "split": "test",
+    "source_url": "https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/1k/altanka_1k.hdr",
+    "source_md5": "d51ac40f9979af521685935e88e0ffe9",
+    "rendered_sha256": "f83da5cabf151785482835d9548195a2187780adb5c8727e2455b86f8ee8e178"
+  },
+  {
+    "id": "lythwood_field",
+    "environment": "outdoor",
+    "authors": {
+      "Greg Zaal": "All"
+    },
+    "license": "CC0",
+    "page": "https://polyhaven.com/a/lythwood_field",
+    "split": "development",
+    "source_url": "https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/1k/lythwood_field_1k.hdr",
+    "source_md5": "d7058fd90febacb3678a74f4a4940234",
+    "rendered_sha256": "b8e4cc7881548c206f6b0d19e1fc752bcd0326339fe1fc5900d0b1d605137b31"
+  },
+  {
+    "id": "venice_sunrise",
+    "environment": "outdoor",
+    "authors": {
+      "Greg Zaal": "All",
+      "Rico Cilliers": "Backplates"
+    },
+    "license": "CC0",
+    "page": "https://polyhaven.com/a/venice_sunrise",
+    "split": "test",
+    "source_url": "https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/1k/venice_sunrise_1k.hdr",
+    "source_md5": "4500fafa7fe38d0b9853fd630629b3a0",
+    "rendered_sha256": "446572e1c48344b29ceefa399f843416821eaf56629881385a8f6acca043e37a"
+  },
+  {
+    "id": "teutonic_castle_moat",
+    "environment": "outdoor",
+    "authors": {
+      "Grzegorz Wronkowski": "All"
+    },
+    "license": "CC0",
+    "page": "https://polyhaven.com/a/teutonic_castle_moat",
+    "split": "development",
+    "source_url": "https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/1k/teutonic_castle_moat_1k.hdr",
+    "source_md5": "1687067262ed98b3d8e51ce18bdd899b",
+    "rendered_sha256": "5477ed3bddd3d520e9017fc09141505b234ac4f86d58308ba1efbaff2cadefc9"
+  },
+  {
+    "id": "piazza_bologni",
+    "environment": "outdoor",
+    "authors": {
+      "Andreas Mischok": "All"
+    },
+    "license": "CC0",
+    "page": "https://polyhaven.com/a/piazza_bologni",
+    "split": "test",
+    "source_url": "https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/1k/piazza_bologni_1k.hdr",
+    "source_md5": "4320b093c6938fde3e0b127cc8929df2",
+    "rendered_sha256": "1e995481fee0af63dc6be6e0a8c6a70d777ff34031ef70f71c8e12765eb9f2ff"
+  },
+  {
+    "id": "beach_cloudy_bridge",
+    "environment": "outdoor",
+    "authors": {
+      "Dimitrios Savva": "Photography",
+      "Jarod Guest": "Processing"
+    },
+    "license": "CC0",
+    "page": "https://polyhaven.com/a/beach_cloudy_bridge",
+    "split": "development",
+    "source_url": "https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/1k/beach_cloudy_bridge_1k.hdr",
+    "source_md5": "7a59206f8d400049f3c960ffac07a2f5",
+    "rendered_sha256": "14e47441ce031629ba25a8f237b733956f5524c429205cfacfcc2a26e4bd89f2"
+  },
+  {
+    "id": "subway_entrance",
+    "environment": "indoor",
+    "authors": {
+      "Greg Zaal": "All"
+    },
+    "license": "CC0",
+    "page": "https://polyhaven.com/a/subway_entrance",
+    "split": "test",
+    "source_url": "https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/1k/subway_entrance_1k.hdr",
+    "source_md5": "da63842baa46e7234f39669751df853c",
+    "rendered_sha256": "999422016375dabaf5870c76fd30ad6b662ff0231d210e8516bc492f5153747b"
+  },
+  {
+    "id": "graaff_reinet_groote_kerk",
+    "environment": "indoor",
+    "authors": {
+      "Dario Barresi": "All"
+    },
+    "license": "CC0",
+    "page": "https://polyhaven.com/a/graaff_reinet_groote_kerk",
+    "split": "development",
+    "source_url": "https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/1k/graaff_reinet_groote_kerk_1k.hdr",
+    "source_md5": "213111be39d0b220987efaf41826c2db",
+    "rendered_sha256": "46df2486d164a700ee6455c80270c2a8e65fbf87a5310549679f82fd69f2d391"
+  },
+  {
+    "id": "urban_street_04",
+    "environment": "outdoor",
+    "authors": {
+      "Andreas Mischok": "All"
+    },
+    "license": "CC0",
+    "page": "https://polyhaven.com/a/urban_street_04",
+    "split": "test",
+    "source_url": "https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/1k/urban_street_04_1k.hdr",
+    "source_md5": "2c67f8c6ba0d5e05232b82151f0657e7",
+    "rendered_sha256": "2af1deed66f281d9ee1162aeab740f0b4460bcd3a061e4f3c2dc6720216b47b1"
+  },
+  {
+    "id": "blaubeuren_church_square",
+    "environment": "outdoor",
+    "authors": {
+      "Andreas Mischok": "All"
+    },
+    "license": "CC0",
+    "page": "https://polyhaven.com/a/blaubeuren_church_square",
+    "split": "development",
+    "source_url": "https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/1k/blaubeuren_church_square_1k.hdr",
+    "source_md5": "15f601f6bd4b936b31bcf9b59e474512",
+    "rendered_sha256": "a67917a42d04d2f1434fd98ffd5181aecfe6f15271ba6bfe6d3967ef82ee02ec"
+  },
+  {
+    "id": "skate_park",
+    "environment": "outdoor",
+    "authors": {
+      "Greg Zaal": "All"
+    },
+    "license": "CC0",
+    "page": "https://polyhaven.com/a/skate_park",
+    "split": "test",
+    "source_url": "https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/1k/skate_park_1k.hdr",
+    "source_md5": "797d76cc34bbfdcd3d1ef5f46c84ca04",
+    "rendered_sha256": "127198305e8d2bf883d54ecee843fadff73f9cc788e1f3332a8edd046796ba59"
+  },
+  {
+    "id": "old_depot",
+    "environment": "indoor",
+    "authors": {
+      "Sergej Majboroda": "All"
+    },
+    "license": "CC0",
+    "page": "https://polyhaven.com/a/old_depot",
+    "split": "test",
+    "source_url": "https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/1k/old_depot_1k.hdr",
+    "source_md5": "ef6df51b7676f172170078ebaee87097",
+    "rendered_sha256": "800312830417432d907f207f7ae3ff7b8bc2dfccc9da3acbdb3472ccd5a1f757"
+  },
+  {
+    "id": "lot_02",
+    "environment": "outdoor",
+    "authors": {
+      "Philip Modin": "All"
+    },
+    "license": "CC0",
+    "page": "https://polyhaven.com/a/lot_02",
+    "split": "development",
+    "source_url": "https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/1k/lot_02_1k.hdr",
+    "source_md5": "6868dfc37dbccad005dee73b24474d2a",
+    "rendered_sha256": "5dec9494e0cfda8d69d0c56b428c2311449805d15cdd2f825dfa5357210188b2"
+  },
+  {
+    "id": "leadenhall_market",
+    "environment": "indoor",
+    "authors": {
+      "Andreas Mischok": "All"
+    },
+    "license": "CC0",
+    "page": "https://polyhaven.com/a/leadenhall_market",
+    "split": "development",
+    "source_url": "https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/1k/leadenhall_market_1k.hdr",
+    "source_md5": "347112e6925f2a607e9dc6e611b0a1c6",
+    "rendered_sha256": "dac7627a7eeb0cb3e3957c3d16223a969be964528244bee7d3f574480db802c1"
+  },
+  {
+    "id": "river_alcove",
+    "environment": "outdoor",
+    "authors": {
+      "Dimitrios Savva": "Photography",
+      "Jarod Guest": "Processing"
+    },
+    "license": "CC0",
+    "page": "https://polyhaven.com/a/river_alcove",
+    "split": "test",
+    "source_url": "https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/1k/river_alcove_1k.hdr",
+    "source_md5": "44748c9ff5a78271ba67e6542ab66bee",
+    "rendered_sha256": "51387d1d77dda1ee64ddc1e0f04821929d837fc7b1186ab567234e4e50bceabf"
+  },
+  {
+    "id": "christmas_photo_studio_05",
+    "environment": "indoor",
+    "authors": {
+      "Sergej Majboroda": "All"
+    },
+    "license": "CC0",
+    "page": "https://polyhaven.com/a/christmas_photo_studio_05",
+    "split": "test",
+    "source_url": "https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/1k/christmas_photo_studio_05_1k.hdr",
+    "source_md5": "832b317b73babd67bfe3539dd85bae92",
+    "rendered_sha256": "9e37ae095a05173b82c6f1ce1d6713ac62070e462a9e2b67362714e11aa3232d"
+  },
+  {
+    "id": "short_tunnel",
+    "environment": "outdoor",
+    "authors": {
+      "Greg Zaal": "All"
+    },
+    "license": "CC0",
+    "page": "https://polyhaven.com/a/short_tunnel",
+    "split": "development",
+    "source_url": "https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/1k/short_tunnel_1k.hdr",
+    "source_md5": "4badfe01fb53f009006542278830a6a7",
+    "rendered_sha256": "08d30ab72ec93571d2873311c71273a084a0a1c3e33784b9774acf151bd21edc"
+  },
+  {
+    "id": "hansaplatz",
+    "environment": "outdoor",
+    "authors": {
+      "Greg Zaal": "All"
+    },
+    "license": "CC0",
+    "page": "https://polyhaven.com/a/hansaplatz",
+    "split": "test",
+    "source_url": "https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/1k/hansaplatz_1k.hdr",
+    "source_md5": "791c436efd8841300e77b522eec91b8e",
+    "rendered_sha256": "a41fe0e19149e455ad3f8fbebd0655c556493feff877f9c20900087ba3631387"
+  },
+  {
+    "id": "ahornsteig",
+    "environment": "outdoor",
+    "authors": {
+      "Greg Zaal": "All"
+    },
+    "license": "CC0",
+    "page": "https://polyhaven.com/a/ahornsteig",
+    "split": "development",
+    "source_url": "https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/1k/ahornsteig_1k.hdr",
+    "source_md5": "31e33ff9145aee5da0a23f605001b91e",
+    "rendered_sha256": "f94a3f804941a21120ceaf7114a99d36c660f76adbd1cb04093ae4f9c63d439c"
+  },
+  {
+    "id": "felsenlabyrinth",
+    "environment": "outdoor",
+    "authors": {
+      "Andreas Mischok": "All"
+    },
+    "license": "CC0",
+    "page": "https://polyhaven.com/a/felsenlabyrinth",
+    "split": "test",
+    "source_url": "https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/1k/felsenlabyrinth_1k.hdr",
+    "source_md5": "1bd21ef0ed01aba97f305bc5e3516084",
+    "rendered_sha256": "1d306ac51ab88d8ec76ef7102251fd27ac1aabba195eefb3e967f5c95afcb9ad"
+  },
+  {
+    "id": "solitude_interior",
+    "environment": "indoor",
+    "authors": {
+      "Andreas Mischok": "All"
+    },
+    "license": "CC0",
+    "page": "https://polyhaven.com/a/solitude_interior",
+    "split": "development",
+    "source_url": "https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/1k/solitude_interior_1k.hdr",
+    "source_md5": "26f92884e2be416f5fd8e6a1e8ad3621",
+    "rendered_sha256": "dc3e364a2f6cb31c986bb4686c70bea01c86a99b8b4077ed3899557181f7c1bd"
+  },
+  {
+    "id": "overcast_industrial_courtyard",
+    "environment": "outdoor",
+    "authors": {
+      "Grzegorz Wronkowski": "All"
+    },
+    "license": "CC0",
+    "page": "https://polyhaven.com/a/overcast_industrial_courtyard",
+    "split": "development",
+    "source_url": "https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/1k/overcast_industrial_courtyard_1k.hdr",
+    "source_md5": "747b3f17edca5daca1ec63c9cf843c3b",
+    "rendered_sha256": "2b1ee590e27b5086f1ce42fb99692f3774189bdfc5f8264ecd00cb210c1f3e18"
+  },
+  {
+    "id": "billiard_hall",
+    "environment": "indoor",
+    "authors": {
+      "Greg Zaal": "Photography",
+      "Jarod Guest": "Processing"
+    },
+    "license": "CC0",
+    "page": "https://polyhaven.com/a/billiard_hall",
+    "split": "test",
+    "source_url": "https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/1k/billiard_hall_1k.hdr",
+    "source_md5": "1733d3312d8ed5bd31717979903902e7",
+    "rendered_sha256": "798cb5251db2cbb8bdf5b07735c9f231420d9a51bc82152996b88260b3a096dc"
+  },
+  {
+    "id": "yoga_room",
+    "environment": "indoor",
+    "authors": {
+      "Sergej Majboroda": "All"
+    },
+    "license": "CC0",
+    "page": "https://polyhaven.com/a/yoga_room",
+    "split": "development",
+    "source_url": "https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/1k/yoga_room_1k.hdr",
+    "source_md5": "04ac51c8f0c35136155c98d133bf6f85",
+    "rendered_sha256": "d0553c7d33aa2bb8621db0078221793c2466667b8333b714381bd53d6dff42d6"
+  },
+  {
+    "id": "studio_small_03",
+    "environment": "indoor",
+    "authors": {
+      "Greg Zaal": "All"
+    },
+    "license": "CC0",
+    "page": "https://polyhaven.com/a/studio_small_03",
+    "split": "test",
+    "source_url": "https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/1k/studio_small_03_1k.hdr",
+    "source_md5": "74e6ef69ea9024c2cc25b3a7de8ec2f7",
+    "rendered_sha256": "c48c7d3d9c33c6acd38ae20254309c72586725c093ebe8685781a42ea1d0c60a"
+  },
+  {
+    "id": "cyclorama_hard_light",
+    "environment": "indoor",
+    "authors": {
+      "Sergej Majboroda": "All"
+    },
+    "license": "CC0",
+    "page": "https://polyhaven.com/a/cyclorama_hard_light",
+    "split": "development",
+    "source_url": "https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/1k/cyclorama_hard_light_1k.hdr",
+    "source_md5": "dc91db55904c205bd6b44e4029972962",
+    "rendered_sha256": "aedd4eca41155cf7b03c61e16158cda4f5005dc8861acaf5977822d7d4c75e03"
+  },
+  {
+    "id": "tief_etz",
+    "environment": "outdoor",
+    "authors": {
+      "Adrian Kubasa": "All"
+    },
+    "license": "CC0",
+    "page": "https://polyhaven.com/a/tief_etz",
+    "split": "test",
+    "source_url": "https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/1k/tief_etz_1k.hdr",
+    "source_md5": "d41e4e8f61219d9aeef3b0e23d762ea0",
+    "rendered_sha256": "419f51103119fc8a950da9d531b75458060d050143a9cc0a79906101685adb68"
+  },
+  {
+    "id": "aft_lounge",
+    "environment": "indoor",
+    "authors": {
+      "Greg Zaal": "All"
+    },
+    "license": "CC0",
+    "page": "https://polyhaven.com/a/aft_lounge",
+    "split": "test",
+    "source_url": "https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/1k/aft_lounge_1k.hdr",
+    "source_md5": "52d29fc0e9ff63d190c88d13489a1bad",
+    "rendered_sha256": "6bd6511e3cfab3259ec9dfd2428fbfdee0b035cecda312b72bb45eafd6dfd32d"
+  },
+  {
+    "id": "evening_museum_courtyard",
+    "environment": "outdoor",
+    "authors": {
+      "Grzegorz Wronkowski": "All"
+    },
+    "license": "CC0",
+    "page": "https://polyhaven.com/a/evening_museum_courtyard",
+    "split": "development",
+    "source_url": "https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/1k/evening_museum_courtyard_1k.hdr",
+    "source_md5": "72d91a7409102562487de02313e90728",
+    "rendered_sha256": "8f9b5a59154a6b67bec53fda8726497963861174bbe227888836d9cf6af633ff"
+  },
+  {
+    "id": "wide_street_01",
+    "environment": "outdoor",
+    "authors": {
+      "Sergej Majboroda": "All"
+    },
+    "license": "CC0",
+    "page": "https://polyhaven.com/a/wide_street_01",
+    "split": "test",
+    "source_url": "https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/1k/wide_street_01_1k.hdr",
+    "source_md5": "5138acea259b7b72b0dce4fdff0d27ce",
+    "rendered_sha256": "2fa59193c81211481d1e397d3622a451006897f4d9cc93b5f66ed63640ed66be"
+  },
+  {
+    "id": "pink_sunrise",
+    "environment": "outdoor",
+    "authors": {
+      "Greg Zaal": "All",
+      "Rico Cilliers": "Backplates"
+    },
+    "license": "CC0",
+    "page": "https://polyhaven.com/a/pink_sunrise",
+    "split": "development",
+    "source_url": "https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/1k/pink_sunrise_1k.hdr",
+    "source_md5": "1dcefd3e9116d6679a4093c10efa8cfd",
+    "rendered_sha256": "01556389aa9ef1fc7457df3575824c62e51a302c3c03345cf69dade00bef8619"
+  },
+  {
+    "id": "unfinished_office",
+    "environment": "indoor",
+    "authors": {
+      "Sergej Majboroda": "All"
+    },
+    "license": "CC0",
+    "page": "https://polyhaven.com/a/unfinished_office",
+    "split": "development",
+    "source_url": "https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/1k/unfinished_office_1k.hdr",
+    "source_md5": "1627e93320c94747f0597f8ac8142ff4",
+    "rendered_sha256": "db69ab27b486f8a70bcd04eccbe5bcffa02764e31118ca035b3492ed330f71fd"
+  },
+  {
+    "id": "quadrangle_sunny",
+    "environment": "outdoor",
+    "authors": {
+      "Savva Zakharov": "All"
+    },
+    "license": "CC0",
+    "page": "https://polyhaven.com/a/quadrangle_sunny",
+    "split": "test",
+    "source_url": "https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/1k/quadrangle_sunny_1k.hdr",
+    "source_md5": "cf812eb6ed54a18505b56bd48ca39bf7",
+    "rendered_sha256": "a04206c7fb047b1ffa1072b9f33b40a244193f679177f8e90d952b533fe4e2bc"
+  },
+  {
+    "id": "trekker_monument",
+    "environment": "indoor",
+    "authors": {
+      "Dimitrios Savva": "Photography",
+      "Jarod Guest": "Processing"
+    },
+    "license": "CC0",
+    "page": "https://polyhaven.com/a/trekker_monument",
+    "split": "test",
+    "source_url": "https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/1k/trekker_monument_1k.hdr",
+    "source_md5": "6a7fc67d2381ea0a894071d528fc7cfb",
+    "rendered_sha256": "57d45b2e8b8dbecf4f4c4084eb5e0a49154861d9b21776477c31bcf16a9b7f9a"
+  },
+  {
+    "id": "dry_meadow",
+    "environment": "outdoor",
+    "authors": {
+      "Greg Zaal": "Processing",
+      "Sergej Majboroda": "Photography"
+    },
+    "license": "CC0",
+    "page": "https://polyhaven.com/a/dry_meadow",
+    "split": "development",
+    "source_url": "https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/1k/dry_meadow_1k.hdr",
+    "source_md5": "671c45ad8f17c598d3c6560c10e9aa0f",
+    "rendered_sha256": "b71f3db9c6094b46d40fe73f3d04c88db9c58ad48e0a748bd8cbb095b53854ab"
+  },
+  {
+    "id": "machine_shop_01",
+    "environment": "indoor",
+    "authors": {
+      "Sergej Majboroda": "All"
+    },
+    "license": "CC0",
+    "page": "https://polyhaven.com/a/machine_shop_01",
+    "split": "development",
+    "source_url": "https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/1k/machine_shop_01_1k.hdr",
+    "source_md5": "a84f32bd08a5189ae998b0f7581f110f",
+    "rendered_sha256": "fd5eed6cacbb289c890b8f75a3ad59d0b0968727f65e0f590a69133dbd7df2f2"
+  },
+  {
+    "id": "small_empty_room_1",
+    "environment": "indoor",
+    "authors": {
+      "Sergej Majboroda": "All"
+    },
+    "license": "CC0",
+    "page": "https://polyhaven.com/a/small_empty_room_1",
+    "split": "test",
+    "source_url": "https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/1k/small_empty_room_1_1k.hdr",
+    "source_md5": "ecb0a2934b03edb73cba34167e6b7499",
+    "rendered_sha256": "2d823d26460634476bd2cbf33874e8878ae2653b78f550c6184bfada658eb441"
+  },
+  {
+    "id": "ferndale_studio_10",
+    "environment": "indoor",
+    "authors": {
+      "Dimitrios Savva": "Photography",
+      "Jarod Guest": "Processing"
+    },
+    "license": "CC0",
+    "page": "https://polyhaven.com/a/ferndale_studio_10",
+    "split": "development",
+    "source_url": "https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/1k/ferndale_studio_10_1k.hdr",
+    "source_md5": "96e225ad12b88d0b139ce276d895a859",
+    "rendered_sha256": "ac47c4edaf467629f8c643336240fb22bf093cc5fccd4f5c57a6bd34fc5d1b58"
+  },
+  {
+    "id": "hall_of_mammals",
+    "environment": "indoor",
+    "authors": {
+      "Oliksiy Yakovlyev": "All"
+    },
+    "license": "CC0",
+    "page": "https://polyhaven.com/a/hall_of_mammals",
+    "split": "test",
+    "source_url": "https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/1k/hall_of_mammals_1k.hdr",
+    "source_md5": "d26ebe703b4886b688ccf86d8b208ab4",
+    "rendered_sha256": "b8f013479e824214d6cdc9230fbcfbd677e729615e66cd49afda7c83299a0b1a"
+  },
+  {
+    "id": "abandoned_workshop_02",
+    "environment": "indoor",
+    "authors": {
+      "Sergej Majboroda": "All"
+    },
+    "license": "CC0",
+    "page": "https://polyhaven.com/a/abandoned_workshop_02",
+    "split": "development",
+    "source_url": "https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/1k/abandoned_workshop_02_1k.hdr",
+    "source_md5": "158bec00dcdfec7fe42b1b98b5c91bcb",
+    "rendered_sha256": "66901915098cc05ef3808b1d1710a736d5233b3d50804f74b92fe7e07653cfcb"
+  },
+  {
+    "id": "anniversary_lounge",
+    "environment": "indoor",
+    "authors": {
+      "Greg Zaal": "All"
+    },
+    "license": "CC0",
+    "page": "https://polyhaven.com/a/anniversary_lounge",
+    "split": "test",
+    "source_url": "https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/1k/anniversary_lounge_1k.hdr",
+    "source_md5": "526883ad3e5f7d355276cb31b5527269",
+    "rendered_sha256": "2ccd5e7d3b4ad01599f8933edfbc2a883e3a04973a282972f50c1a3061ce0262"
+  },
+  {
+    "id": "witsand_woolshop",
+    "environment": "indoor",
+    "authors": {
+      "Jenelle van Heerden": "All"
+    },
+    "license": "CC0",
+    "page": "https://polyhaven.com/a/witsand_woolshop",
+    "split": "development",
+    "source_url": "https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/1k/witsand_woolshop_1k.hdr",
+    "source_md5": "cfe80fffec085fd3715a8bc2a9b4340d",
+    "rendered_sha256": "cdfe74285468e731a4d4a2cb7e7ab253a7c251fd11e8ab6554824b5a5c66efea"
+  }
+]

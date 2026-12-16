@@ -55,3 +55,12 @@ def test_nan_scores_are_rejected():
 def test_registration_summary_counts_failures():
     s = registration_summary([0.5, 2.0, 4.0, float("inf")])
     assert s["success@1px"] == 0.25 and s["success@5px"] == 0.75 and s["failures"] == 1
+
+
+def test_all_never_detected_pixels_have_zero_ap_and_best_f1():
+    gt = np.ones((10, 10), bool)
+    acc = PRAccumulator(sample_rate=1.0)
+    acc.add(np.full(gt.shape, -np.inf), gt, np.ones_like(gt))
+    assert acc.average_precision() == 0
+    assert acc.best_f1() == (0.0, float("inf"))
+    assert acc.curve_points() == {"precision": [], "recall": [], "threshold": []}

@@ -52,7 +52,9 @@ def otsu_threshold(values: np.ndarray) -> float:
     """Otsu threshold of the finite values (a fixed rule, not tuned on the test set)."""
     v = values[np.isfinite(values)]
     if v.size == 0 or v.min() == v.max():
-        return float(v.max()) if v.size else float("inf")
+        # With a constant map there is no evidence for a separate changed class.
+        # Use a float32-representable threshold above it (scores are float32).
+        return float(np.nextafter(np.float32(v.max()), np.float32(np.inf))) if v.size else float("inf")
     from skimage.filters import threshold_otsu
     return float(threshold_otsu(v))
 
@@ -130,6 +132,10 @@ class PRAccumulator:
         if c is None:
             return float("nan"), float("nan")
         p, r, thr = c
+        if len(thr) == 0:
+            # Positive pixels exist, but every score is -inf (e.g. all warps
+            # failed). Nothing is detectable at any finite threshold.
+            return 0.0, float("inf")
         f1 = np.where(p + r > 0, 2 * p * r / np.maximum(p + r, 1e-12), 0.0)
         i = int(np.argmax(f1))
         return float(f1[i]), float(thr[i])

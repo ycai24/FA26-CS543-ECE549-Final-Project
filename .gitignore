@@ -7,3 +7,9 @@ __pycache__/
 # datasets and generated outputs (large; regenerate or download instead)
 data/
 results/
+
+# LaTeX build intermediates (keep report source, figures and final PDF)
+report/*.aux
+report/*.log
+report/*.out
+report/*.synctex.gz

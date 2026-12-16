@@ -1,0 +1,20 @@
+\begin{tabular}{lrrrrrr}
+\toprule
+Registration & Precision & Recall & F1 & IoU & Failures & Time ms \\
+\midrule
+Native alignment & 0.095 & 0.647 & 0.166 & 0.091 & 0 & 9.2 \\
+SIFT & 0.092 & 0.587 & 0.159 & 0.086 & 3 & 169.9 \\
+ORB & 0.088 & 0.559 & 0.152 & 0.082 & 3 & 52.5 \\
+Tuned ORB & 0.091 & 0.539 & 0.155 & 0.084 & 34 & 96.9 \\
+Fallback & 0.115 & 0.372 & 0.175 & 0.096 & 204 & 173.6 \\
+Fallback + ECC & 0.115 & 0.372 & 0.176 & 0.096 & 204 & 278.5 \\
+Preprocess + ECC & 0.111 & 0.450 & 0.178 & 0.097 & 152 & 301.6 \\
+Native alignment + cleanup & 0.102 & 0.664 & 0.177 & 0.097 & 0 & 8.3 \\
+SIFT + cleanup & 0.097 & 0.606 & 0.168 & 0.092 & 3 & 169.4 \\
+ORB + cleanup & 0.093 & 0.576 & 0.160 & 0.087 & 3 & 53.2 \\
+Tuned ORB + cleanup & 0.096 & 0.557 & 0.164 & 0.089 & 34 & 97.1 \\
+Fallback + cleanup & 0.125 & 0.383 & 0.188 & 0.104 & 204 & 174.4 \\
+Fallback + ECC + cleanup & 0.125 & 0.383 & 0.189 & 0.104 & 204 & 278.3 \\
+Preprocess + ECC + cleanup & 0.119 & 0.464 & 0.190 & 0.105 & 152 & 302.4 \\
+\bottomrule
+\end{tabular}

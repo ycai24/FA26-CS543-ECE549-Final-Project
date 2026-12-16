@@ -18,7 +18,7 @@ import cv2
 import numpy as np
 
 from ..geometry import corner_error, warp_to_ref
-from ._methods import METHODS
+from ._methods import ALL_METHODS as METHODS
 
 
 def read_rgb(path: str | Path) -> np.ndarray:

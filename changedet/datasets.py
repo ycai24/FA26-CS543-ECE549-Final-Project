@@ -114,4 +114,7 @@ def open_dataset(kind: str, root: str | Path, sets: list[str] | None = None, lim
     if kind == "hpatches":
         subset = sets[0] if sets else "all"
         return HPatchesDataset(root, subset, limit)
-    raise ValueError(f"unknown dataset kind {kind!r} (VL-CMU-CD loader not written yet)")
+    if kind in ("pairs", "vlcmu"):
+        from .real_datasets import PairDataset
+        return PairDataset(root, sets, limit)
+    raise ValueError(f"unknown dataset kind {kind!r}")
